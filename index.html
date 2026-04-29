@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻量级视频剪辑工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="editor-container">
+        <header class="toolbar">
+            <div class="upload-section">
+                <label for="file-input" class="upload-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    上传视频
+                </label>
+                <input type="file" id="file-input" accept="video/mp4" hidden>
+                <span id="file-info"></span>
+            </div>
+            
+            <div class="playback-controls">
+                <button id="play-btn" class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                </button>
+                <button id="pause-btn" class="control-btn hidden">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+                <button id="split-btn" class="control-btn" title="切割片段">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="16"></line>
+                    </svg>
+                </button>
+                <button id="delete-btn" class="control-btn" title="删除选中片段">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18"></path>
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="speed-controls">
+                <select id="speed-select">
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="2">2x</option>
+                </select>
+            </div>
+            
+            <div class="filter-controls">
+                <label>亮度:</label>
+                <input type="range" id="brightness-slider" min="0" max="200" value="100">
+                <label>对比度:</label>
+                <input type="range" id="contrast-slider" min="0" max="200" value="100">
+            </div>
+            
+            <button id="export-btn" class="export-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                导出视频
+            </button>
+        </header>
+        
+        <div class="main-content">
+            <div class="preview-section">
+                <video id="preview-video" controls crossorigin="anonymous"></video>
+                <div id="time-display">00:00:00 / 00:00:00</div>
+            </div>
+            
+            <div class="timeline-section">
+                <div class="timeline-header">
+                    <div class="zoom-controls">
+                        <button id="zoom-out">−</button>
+                        <span id="zoom-level">100%</span>
+                        <button id="zoom-in">+</button>
+                    </div>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline-header-bar">
+                        <div class="time-markers" id="time-markers"></div>
+                    </div>
+                    
+                    <div class="timeline-track">
+                        <div class="audio-waveform" id="audio-waveform"></div>
+                        <div class="video-clips" id="video-clips"></div>
+                        <div class="playhead" id="playhead"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="loading-overlay" class="hidden">
+            <div class="spinner"></div>
+            <span>处理中...</span>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

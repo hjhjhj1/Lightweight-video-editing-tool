@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #3d3d3d;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.upload-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.upload-btn:hover {
+    background-color: #45a049;
+}
+
+#file-info {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.playback-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: #3d3d3d;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.control-btn:hover {
+    background-color: #4d4d4d;
+}
+
+.control-btn:active {
+    background-color: #5d5d5d;
+}
+
+.speed-controls select {
+    padding: 8px 12px;
+    background-color: #3d3d3d;
+    border: 1px solid #4d4d4d;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.filter-controls input[type="range"] {
+    width: 100px;
+    accent-color: #4CAF50;
+}
+
+.export-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.export-btn:hover {
+    background-color: #1976D2;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.preview-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    padding: 20px;
+}
+
+#preview-video {
+    max-width: 100%;
+    max-height: 80%;
+    border-radius: 8px;
+    background-color: #000;
+}
+
+#time-display {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+.timeline-section {
+    height: 180px;
+    background-color: #2d2d2d;
+    border-top: 1px solid #3d3d3d;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoom-controls button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #4d4d4d;
+    background-color: #3d3d3d;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.zoom-controls button:hover {
+    background-color: #4d4d4d;
+}
+
+#zoom-level {
+    font-size: 12px;
+    color: #aaa;
+    min-width: 60px;
+    text-align: center;
+}
+
+.timeline-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.timeline-header-bar {
+    height: 24px;
+    background-color: #252525;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.time-markers {
+    display: flex;
+    height: 100%;
+}
+
+.time-marker {
+    flex-shrink: 0;
+    border-right: 1px solid #3d3d3d;
+    position: relative;
+}
+
+.time-marker-label {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    font-size: 10px;
+    color: #666;
+}
+
+.timeline-track {
+    flex: 1;
+    position: relative;
+    background-color: #1a1a1a;
+    cursor: pointer;
+}
+
+.audio-waveform {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background-color: #252525;
+    overflow: hidden;
+}
+
+.waveform-bar {
+    display: inline-block;
+    background-color: #4CAF50;
+    margin: 0 1px;
+}
+
+.video-clips {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+}
+
+.video-clip {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #4a90d9, #357abd);
+    border-radius: 4px;
+    margin: 4px;
+    cursor: move;
+    position: relative;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.video-clip:hover {
+    border-color: #6ab0ff;
+}
+
+.video-clip.selected {
+    border-color: #4CAF50;
+}
+
+.video-clip::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80%;
+}
+
+.playhead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background-color: #ff5722;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.playhead::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    background-color: #ff5722;
+    border-radius: 50%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #3d3d3d;
+    border-top-color: #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#loading-overlay span {
+    margin-top: 16px;
+    font-size: 16px;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .toolbar {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    
+    .filter-controls {
+        display: none;
+    }
+    
+    .timeline-section {
+        height: 140px;
+    }
+}
